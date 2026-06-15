@@ -1,0 +1,564 @@
+/* ============================================
+   GAME LAYOUT
+   ============================================ */
+.game-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+.game-header {
+  height: 56px;
+  background: var(--color-bg-surface);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-emoji {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.game-title {
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--color-text-bright);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.game-subtitle {
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.game-stats {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.score, .timer {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  transition: all 0.3s;
+}
+
+.score {
+  color: var(--color-success);
+  border-color: rgba(16, 185, 129, 0.2);
+}
+.timer {
+  color: var(--color-warning);
+  border-color: rgba(245, 158, 11, 0.2);
+}
+.timer-urgent {
+  color: var(--color-error) !important;
+  border-color: rgba(239, 68, 68, 0.3) !important;
+  background: rgba(239, 68, 68, 0.08) !important;
+  animation: timerPulse 1s ease-in-out infinite;
+}
+
+@keyframes timerPulse {
+  0%, 100% { box-shadow: 0 0 0 rgba(239, 68, 68, 0); }
+  50%      { box-shadow: 0 0 15px rgba(239, 68, 68, 0.25); }
+}
+
+/* ============================================
+   MAIN GAME AREA
+   ============================================ */
+.game-main {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* ============================================
+   TOOLBOX SIDEBAR
+   ============================================ */
+.toolbox {
+  width: 220px;
+  background: var(--color-bg-surface);
+  backdrop-filter: blur(20px);
+  border-right: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.toolbox-header {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+}
+
+.toolbox-items {
+  padding: 0.75rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.toolbox-empty {
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  padding: 2rem 1rem;
+  line-height: 1.6;
+}
+
+/* ============================================
+   SERVICE CARDS (Toolbox draggables)
+   ============================================ */
+.service-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: grab;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle gradient shine on hover */
+.service-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity 0.25s;
+  pointer-events: none;
+}
+
+.service-card:hover::before {
+  opacity: 1;
+}
+
+.service-card:active {
+  cursor: grabbing;
+  transform: scale(0.97);
+}
+
+.service-card:hover {
+  border-color: var(--service-color, var(--color-max-blue-light));
+  box-shadow: 0 0 20px color-mix(in srgb, var(--service-color, var(--color-max-blue-light)) 25%, transparent);
+  transform: translateY(-1px);
+}
+
+.service-icon {
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.service-name {
+  font-weight: 500;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+/* ============================================
+   CANVAS (Center Pipeline Area)
+   ============================================ */
+.canvas {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ============================================
+   FLOATING PARTICLES (in-canvas)
+   ============================================ */
+.canvas-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(42, 117, 211, 0.4);
+  animation: particleFloat linear infinite;
+}
+
+.particle:nth-child(odd) {
+  background: rgba(174, 39, 95, 0.3);
+}
+
+@keyframes particleFloat {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% {
+    transform: translateY(-100vh) translateX(40px);
+    opacity: 0;
+  }
+}
+
+/* ============================================
+   DAG LAYOUT
+   ============================================ */
+.dag-wrapper {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: 1.5rem;
+}
+
+/* Row containers */
+.dag-row {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+/* ============================================
+   SVG ARROWS
+   ============================================ */
+.dag-arrow-svg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dag-arrow-svg.horizontal {
+  width: 60px;
+  height: 30px;
+}
+
+.dag-arrow-svg.vertical {
+  width: 30px;
+  height: 40px;
+}
+
+.arrow-line {
+  stroke: rgba(255, 255, 255, 0.12);
+  stroke-width: 2;
+  fill: none;
+  transition: all 0.4s;
+}
+
+.arrow-head {
+  fill: rgba(255, 255, 255, 0.12);
+  transition: all 0.4s;
+}
+
+.dag-arrow-svg.active .arrow-line {
+  stroke: var(--color-max-blue-light);
+  filter: drop-shadow(0 0 6px rgba(42, 117, 211, 0.6));
+}
+
+.dag-arrow-svg.active .arrow-head {
+  fill: var(--color-max-blue-light);
+  filter: drop-shadow(0 0 6px rgba(42, 117, 211, 0.6));
+}
+
+/* Animated data dot travelling along arrow */
+.arrow-dot {
+  fill: #fff;
+  r: 3;
+  opacity: 0;
+  filter: drop-shadow(0 0 4px #fff);
+}
+
+.dag-arrow-svg.active .arrow-dot {
+  opacity: 1;
+}
+
+/* ============================================
+   DROP SLOTS
+   ============================================ */
+.drop-slot {
+  width: 180px;
+  height: 64px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1.5px dashed rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.drop-slot.drag-over {
+  border-color: var(--color-max-blue-light);
+  border-style: solid;
+  background: rgba(42, 117, 211, 0.08);
+  box-shadow:
+    0 0 30px rgba(42, 117, 211, 0.2),
+    inset 0 0 20px rgba(42, 117, 211, 0.05);
+  transform: scale(1.04);
+}
+
+.drop-slot.filled {
+  border-style: solid;
+  border-color: rgba(255, 255, 255, 0.08);
+  background: var(--color-bg-card);
+  box-shadow: var(--shadow-card);
+}
+
+.drop-slot.success-glow {
+  border-color: var(--color-success) !important;
+  background: rgba(16, 185, 129, 0.06) !important;
+  box-shadow: 0 0 25px rgba(16, 185, 129, 0.25), inset 0 0 12px rgba(16, 185, 129, 0.08) !important;
+  animation: pulseSuccess 2s ease-in-out infinite;
+}
+
+.drop-slot.error-glow {
+  border-color: var(--color-error) !important;
+  background: rgba(239, 68, 68, 0.06) !important;
+  box-shadow: 0 0 25px rgba(239, 68, 68, 0.25), inset 0 0 12px rgba(239, 68, 68, 0.08) !important;
+  animation: shakeError 0.5s ease-in-out;
+}
+
+@keyframes pulseSuccess {
+  0%, 100% { box-shadow: 0 0 20px rgba(16, 185, 129, 0.2); }
+  50%      { box-shadow: 0 0 35px rgba(16, 185, 129, 0.4); }
+}
+
+@keyframes shakeError {
+  0%, 100% { transform: translateX(0); }
+  20%  { transform: translateX(-4px); }
+  40%  { transform: translateX(4px); }
+  60%  { transform: translateX(-3px); }
+  80%  { transform: translateX(3px); }
+}
+
+.slot-hint {
+  font-size: 0.68rem;
+  color: var(--color-text-muted);
+  text-align: center;
+  padding: 6px 10px;
+  line-height: 1.35;
+}
+
+.slot-placed-card {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px;
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle glow band on placed cards */
+.slot-placed-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--placed-color, var(--color-max-blue-light));
+  box-shadow: 0 0 12px var(--placed-color, var(--color-max-blue-light));
+}
+
+.remove-btn {
+  margin-left: auto;
+  background: transparent;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  font-size: 1rem;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+.remove-btn:hover {
+  color: var(--color-error);
+  background: rgba(239, 68, 68, 0.1);
+}
+
+/* ============================================
+   FIXED NODE (Data Source)
+   ============================================ */
+.fixed-node {
+  width: 180px;
+  height: 64px;
+  background: linear-gradient(135deg, rgba(42, 117, 211, 0.15) 0%, rgba(42, 117, 211, 0.05) 100%);
+  border: 1.5px solid rgba(42, 117, 211, 0.35);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  box-shadow: 0 0 25px rgba(42, 117, 211, 0.15);
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.fixed-node .service-icon {
+  color: var(--color-max-blue-light);
+}
+
+/* Animated border shimmer */
+.fixed-node::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 13px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(42, 117, 211, 0.3) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 3s ease-in-out infinite;
+  z-index: -1;
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ============================================
+   SUPPORTING SERVICES (Sidecars)
+   ============================================ */
+.dag-sidecars {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.sidecars-title {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+}
+
+.sidecars-flex {
+  display: flex;
+  gap: 16px;
+}
+
+/* ============================================
+   CONTROL PANEL (Footer)
+   ============================================ */
+.control-panel {
+  height: 64px;
+  background: var(--color-bg-surface);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.btn {
+  padding: 10px 28px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  font-family: var(--font-main);
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-axis-burgundy) 0%, #c73375 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(174, 39, 95, 0.3);
+}
+
+.btn-primary:hover:not(:disabled) {
+  box-shadow: 0 6px 25px rgba(174, 39, 95, 0.5);
+  transform: translateY(-1px);
+}
+
+.btn-primary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--color-text-main);
+  border: 1px solid var(--border-subtle);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.15);
+}

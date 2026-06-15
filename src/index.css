@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+
+:root {
+  --color-bg-main: #060b14;
+  --color-bg-surface: rgba(12, 19, 33, 0.85);
+  --color-bg-surface-solid: #0c1321;
+  --color-bg-surface-hover: #131c30;
+  --color-bg-card: rgba(15, 23, 42, 0.7);
+
+  --color-axis-burgundy: #AE275F;
+  --color-axis-burgundy-light: #d1336e;
+  --color-max-blue: #124B8D;
+  --color-max-blue-light: #2a75d3;
+  --color-accent-cyan: #06d6a0;
+  --color-accent-purple: #8b5cf6;
+
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+
+  --color-text-main: #e2e8f0;
+  --color-text-bright: #f8fafc;
+  --color-text-muted: #64748b;
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-glow: rgba(42, 117, 211, 0.4);
+
+  --font-main: 'Outfit', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.4);
+  --shadow-glow-blue: 0 0 30px rgba(42, 117, 211, 0.3);
+  --shadow-glow-green: 0 0 30px rgba(16, 185, 129, 0.3);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--color-bg-main);
+  color: var(--color-text-main);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ============================================
+   ANIMATED BACKGROUND – Floating Data Streams
+   ============================================ */
+
+/* Layer 1: Slow grid that scrolls diagonally */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(42, 117, 211, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(42, 117, 211, 0.06) 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: gridScroll 30s linear infinite;
+  z-index: -2;
+  pointer-events: none;
+}
+
+@keyframes gridScroll {
+  from { transform: translate(0, 0); }
+  to   { transform: translate(50px, 50px); }
+}
+
+/* Layer 2: Radial glow vignette */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 80%, rgba(174, 39, 95, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 20%, rgba(42, 117, 211, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse 100% 100% at 50% 50%, transparent 40%, rgba(6, 11, 20, 0.6) 100%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
